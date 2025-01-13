@@ -18,7 +18,7 @@ This will create a new repository with a copy of the Mnestix source code. After 
 
 You can find all currently existing submodel visualizations at the following path: `src/app/[locale]/viewer/_components/submodel`.
 The path for the submodel elements visualizations is this: `src/app/[locale]/viewer/_components/submodel-elements`.
-Before creating your React component, we suggest to create a directory for your submodel (element) visualization in the respective folders to put all your components in.   
+Before creating your React component, we suggest to create a directory for your submodel (element) visualization in the respective folders to put all your components in. It is also possible to checkout a different repository inside this folder to contain your submodel visualizations, if you don't want to merge them back to the base Eclipse Mnestix repository.
 
 ## Creating a visualization for a submodel 
 
@@ -27,9 +27,9 @@ After you created the sub-directory for your own visualizations, you can create 
 You can use this stump to develop a custom submodel visualization:
 
 ```
-import { SubmodelDetailComponentProps } from 'app/[locale]/viewer/_components/submodel/SubmodelDetailComponentProps';
+import { SubmodelVisualizationProps} from 'app/[locale]/viewer/_components/submodel/SubmodelVisualizationProps';
 
-export default function CustomSubmodel({submodel}: SubmodelDetailComponentProps){
+export default function CustomSubmodel({submodel}: SubmodelVisualizationProps){
 
     return (
             <h1>This is the custom visualization for submodel {submodel.idShort}</h1>
