@@ -10,7 +10,7 @@ The following three steps will explain how you can provide these visualizations.
 
 As for any other contribution to Mnestix, you will have to start by forking the GitHub repository. You can find the option to fork a repository on the main page of the repository. 
 
-![image](https://github.com/user-attachments/assets/e9005058-5615-43a4-b6ad-132babec2145)
+![mnestix-fork](https://github.com/user-attachments/assets/d33fac6d-c8b0-4139-a00e-b0646367b0ce)
 
 This will create a new repository with a copy of the Mnestix source code. After creating the fork, you can clone the repository locally and start developing.
 
