@@ -94,11 +94,11 @@ Optionally, you can add the semantic id to the `SubmodelElementSemanticId`-enum 
 # 3. (Optional) Create a pull request
 Especially when you are creating a visualization for a standardized submodel, we encourage you to contribute it to the Open Source Mnestix repository, so that others can profit from it as well! This can be done by creating a pull request on the GitHub page, like seen in the following picture: 
 
-![mnestix-pull-request](https://github.com/user-attachments/assets/b9167444-2117-48fa-8fc0-b399f84577d7)
+![mnestix-pull-request](https://github.com/user-attachments/assets/2966ad7a-702f-4e00-bde8-a3554a0faed3)
 
 After clicking on “New pull request”, you can select “Compare across forks” and select your own repository, like seen in the picture below: 
 
-![image](https://github.com/user-attachments/assets/af9b9019-8ea8-4613-8106-8b5edba8d5bd)
+![mnestix-compare-changes](https://github.com/user-attachments/assets/b9167444-2117-48fa-8fc0-b399f84577d7)
 
 Make sure to select the dev branch as the base branch! 
 
