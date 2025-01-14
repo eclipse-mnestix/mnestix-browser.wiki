@@ -22,8 +22,8 @@ Before creating your React component, we suggest to create a directory for your 
 
 ## Creating a visualization for a submodel 
 
-After you created the sub-directory for your own visualizations, you can create your `.tsx`-file inside `mnestix-browser\src\user-plugins`
-and start developing the component. Custom submodel visualizations use the input type `SubmodelVisualizationProps`, which contains the submodel data as `AAS-core-3` type. If you need internationalization, you can put your translations in` mnestix-browser\src\user-plugins\locale`
+After you created the sub-directory for your own visualizations, you can create your `.tsx`-file inside `src/user-plugins`
+and start developing the component. Custom submodel visualizations use the input type `SubmodelVisualizationProps`, which contains the submodel data as `AAS-core-3` type. If you need internationalization, you can put your translations in` src/user-plugins/locale`
 
 You can use this stump to develop a custom submodel visualization:
 
