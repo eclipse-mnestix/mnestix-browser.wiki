@@ -6,6 +6,9 @@ Those include for example visualizations for the Product Carbon Footprint submod
 In order to realize your own use cases, Mnestix provides a means to implment your own custom visualizations for submodels and submodel elements. 
 The following three steps will explain how you can provide these visualizations. 
 
+![image](https://github.com/user-attachments/assets/87635f84-e5ee-4f69-9113-8300f495fa28)
+
+
 # 1. Fork the Mnestix GitHub repository
 
 As for any other contribution to Mnestix, you will have to start by forking the GitHub repository. You can find the option to fork a repository on the main page of the repository. 
