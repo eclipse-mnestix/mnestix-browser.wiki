@@ -54,6 +54,7 @@ export default function CustomSubmodel({submodel}: SubmodelVisualizationProps){
 > [!TIP]
 > For now the custom visualization will not be shown for the SoftwareNameplate submodel.
 > We see the generic overview of submodel data.
+> 
 > <img src="https://github.com/user-attachments/assets/9cd75d47-c9ce-4c97-a61e-6dd0efdcbbe9" width="75%" />
 
 ## Map the visualization
