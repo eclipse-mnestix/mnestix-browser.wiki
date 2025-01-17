@@ -10,14 +10,15 @@ The following three steps will explain how you can provide these visualizations.
 
 
 # 1. Fork the Mnestix GitHub repository
-> [!NOTE]  
-> If you are not planning on contributing to Mnestix you can also skip the fork and directly clone the Mnestix repository. You will not be able to create branches and pull requests this way.
 
 As for any other contribution to Mnestix, you will have to start by forking the GitHub repository. You can find the option to fork a repository on the main page of the repository. 
 
 ![mnestix-fork](https://github.com/user-attachments/assets/d33fac6d-c8b0-4139-a00e-b0646367b0ce)
 
 This will create a new repository with a copy of the Mnestix source code. After creating the fork, you can clone the repository locally and start developing.
+
+> [!NOTE]  
+> If you are not planning on contributing to Mnestix you can also skip the fork and directly clone the Mnestix repository. You will not be able to create branches and pull requests this way.
 
 # 2. Create your React component
 > [!TIP]
