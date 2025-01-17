@@ -1,4 +1,4 @@
-One of Mnestix' goals is to make it as easy as possible to visualize data. 
+One of Mnestix’ goals is to make it as easy as possible to visualize data. 
 
 Out of the box, Mnestix offers a general visualization for submodels. Additionally, Mnestix offers a selection of tailored visualizations for standardized and not standardized submodels. 
 Those include for example visualizations for the Product Carbon Footprint submodel, the Hierarchical Structures submodel and the Time Series submodel. Additionally, Mnestix provides tailored visualizations for a selection of submodel elements, such as Address components, Document components and Entity components. 
@@ -7,6 +7,11 @@ In order to realize your own use cases, Mnestix provides a means to implement yo
 The following steps will explain how you can provide these visualizations.
 
 ![image](https://github.com/user-attachments/assets/87635f84-e5ee-4f69-9113-8300f495fa28)
+
+> [!TIP]
+> For a starting point we provide an example submodel visualization at [SoftwareNameplate](https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations).
+> We encourage you to use this repository as a template for your own visualization.
+> Throughout this guide are tips based on this submodel visualization.
 
 
 # 1. Fork the Mnestix GitHub repository
@@ -21,35 +26,42 @@ This will create a new repository with a copy of the Mnestix source code. After 
 > If you are not planning on contributing to Mnestix you can also skip the fork and directly clone the Mnestix repository. You will not be able to create branches and pull requests this way.
 
 # 2. Create your React component
-> [!TIP]
-> For a complete example of a submodel visualization have a look at our [SoftwareNameplate](https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations).
-> You can also use this repository as a template for your own visualization.
 
 You can find all currently existing submodel visualizations at the following path: `src/app/[locale]/viewer/_components/submodel`.
-The path for the submodel elements visualizations is this: `src/app/[locale]/viewer/_components/submodel-elements`.
-Before creating your React component, we suggest to create a directory for your submodel (element) visualization inside `src/user-plugins` to put all your components in. It is also possible to checkout a different repository inside this folder to contain your submodel visualizations, if you don't want to merge them back to the base Eclipse Mnestix repository.
+Before creating your React component, we suggest to create a directory for your submodel (element) visualization inside `src/user-plugins` to put all your components in.
+
+> [!TIP]
+> To clone the software nameplate you can go into the `src/user-plugins/submodels/` directory and run `git clone https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations.git`.
+> You can find the example AAS for the SoftwareNameplate with the ID `https://vws.xitaso.com/aas/mnestix`.
 
 ## Creating a visualization for a submodel 
 
-After you created the sub-directory for your own visualizations, you can create your `.tsx`-file inside `src/user-plugins`
-and start developing the component. Custom submodel visualizations use the input type `SubmodelVisualizationProps`, which contains the submodel data as `AAS-core-3` type. If you need internationalization, you can put your translations in` src/user-plugins/locale`.
+After you created the sub-directory for your own visualizations, you can create your `.tsx`-file and start developing the component.
+Custom submodel visualizations use the input type `SubmodelVisualizationProps`, which contains the submodel data as `AAS-core-3` type.
 
 You can use this stump to develop a custom submodel visualization:
 
-```
+```tsx
 import { SubmodelVisualizationProps} from 'app/[locale]/viewer/_components/submodel/SubmodelVisualizationProps';
 
 export default function CustomSubmodel({submodel}: SubmodelVisualizationProps){
-
     return (
             <h1>This is the custom visualization for submodel {submodel.idShort}</h1>
-    )
+    );
 }
 ```
 
-In order for Mnestix to automatically use your visualization, you have to provide the mapping between your visualization and the semantic id which your custom visualization should be used for. This is done in the file `src/app/[locale]/viewer/_components/submodel/SubmodelsCustomVisualizationMap.ts` which looks similar to this: 
+> [!TIP]
+> For now the custom visualization will not be shown for the SoftwareNameplate submodel.
+> We see the generic overview of submodel data.
+> <img src="https://github.com/user-attachments/assets/9cd75d47-c9ce-4c97-a61e-6dd0efdcbbe9" width="75%" />
 
-```
+## Map the visualization
+
+In order for Mnestix to automatically use your visualization, you have to provide the mapping between your visualization and the semantic id which your custom visualization should be used for.
+This is done in the file `src/app/[locale]/viewer/_components/submodel/SubmodelsCustomVisualizationMap.ts` which looks similar to this: 
+
+```ts
 export const submodelsCustomVisualizationMap = {
     [SubmodelSemanticId.CoffeeConsumptionContainer]: CoffeeConsumptionDetail,
     [SubmodelSemanticId.CarbonFootprint]: CarbonFootprintDetail,
@@ -59,49 +71,80 @@ export const submodelsCustomVisualizationMap = {
     [SubmodelSemanticId.HierarchicalStructuresV10]: HierarchicalStructuresDetail,
     [SubmodelSemanticId.HierarchicalStructuresV11]: HierarchicalStructuresDetail,
     [SubmodelSemanticId.BillOfApplications]: BillOfApplicationsDetail,
-    [<Your semantic id as a string>]: <React component name>, 
+    [/*Your semantic id as a string*/]: /*React component name*/, 
 };
 ```
 
-Just add an entry containing the semantic id as a key and your React component name as the value as shown in the code segment above. 
+Just add an entry containing the semantic id as a key and your React component as the value. 
 Important: Don’t forget to import your React component at the top of the file!
-You might also want to add your semantic id to the `SubmodelSemanticId`-enum used in the examples above. This especially makes sense for standardized submodels.
+You might also want to add your semantic id to the `SubmodelSemanticId`-enum used in the examples above.
+This especially makes sense for standardized submodels.
 
-## Creating a visualization for a submodel element
 
-Creating a visualization for a submodel element is similar to creating a submodel visualization. After you created the sub-directory for your submodel element, you have to create the `.tsx`-file and your React component. Custom submodel visualizations use the input type `SubmodelElementComponentProps`, which among other data mainly contains the submodel element as the `AAS-core-3` type. 
+> [!TIP]
+> For the SoftwareNameplate the added mapping line will be `['https://admin-shell.io/idta/SoftwareNameplate/1/0']: SoftwareNameplateDetail,`.
+> We see the visualization now, but are still lacking the internationalization.
+>
+> <img src="https://github.com/user-attachments/assets/5dff3970-140c-4fba-9ed8-92822d160d22" width="75%">
 
-You can use this stump to develop a custom submodel element visualization:
+# 3. Reading data from your submodel
 
+You probably want to display some information from the submodel.
+We provide you with a convenience method to search for a specific value in the submodel.
+Import and use it as follows:
+```ts
+import { findValueByIdShort } from 'lib/util/SubmodelResolverUtil';
+const value = findValueByIdShort(submodel.submodelElements, 'MyIDshort', 'en');
 ```
-import {SubmodelElementComponentProps} from 'app/[locale]/viewer/_components/submodel-elements/SubmodelElementComponentProps';
+It will automatically return the correct language value for a MultiLanguageProperty.
 
-export default function CustomSubmodelElement({submodelElement}: SubmodelElementComponentProps) {
+> [!TIP]
+> We use the data finder to collect all the information.
+> We first load the current website language with `useLocale`.
+> ```ts
+> import { useLocale } from 'next-intl';
+> import { findValueByIdShort } from 'lib/util/SubmodelResolverUtil';
+>
+> export function SoftwareNameplateVisualizations({ submodel }: SubmodelVisualizationProps) {
+>    const locale = useLocale();
+>    const link = findValueByIdShort(submodel.submodelElements, 'URIOfTheProduct', locale) ?? '';
+>    const manufacturer = findValueByIdShort(submodel.submodelElements, 'ManufacturerName', locale) ?? '';
+>    ...
+> }
+> ```
 
-    return (
-        <h1>This is the custom visualization for submodel Element {submodelElement.idShort}</h1>
-    );
-}
-```
+## 4. Internationalization
 
-If you want Mnestix to autmoatically apply the custom submodel element visualization for general submodel element visualizations, you have to register the mapping from semantic-id to component in the file `src/app/[locale]/viewer/_components/submodel-elements/SubmodelElementCustomVisualizationMap.ts`, which should look similar to this: 
+You can put your translations in` src/user-plugins/locale` under your own submodel object.
+Be aware that this file is shared by all user-plugins so merge the files individually.
+For a full documentation of what is possible with next-intl visit their [website](https://next-intl.dev/docs/usage/messages).
 
-```
-export const submodelElementCustomVisualizationMap = {
-    [SubmodelElementSemanticId.Address]: AddressComponent,
-    [SubmodelElementSemanticId.ContactInformation]: ContactInformationComponent,
-    [SubmodelElementSemanticId.Markings]: MarkingsComponent,
-    [SubmodelElementSemanticId.MarkingsIrdi]: MarkingsComponent,
-    [SubmodelElementSemanticId.Document]: DocumentComponent,
-    [SubmodelElementSemanticId.DocumentIrdi]: DocumentComponent,
-    [<Your semantic id as a string>]: <React component name>, 
-};
-```
+> [!TIP]
+> We have provided the locale files in the repository, but you still need to merge them with the user-plugin locale files.
+> The merged file for `locale/en.json` whould look something like this:
+> ```json
+> {
+>   "user-plugins": {
+>     "submodels": {
+>       "hello-world-component": {
+>         "title": "Hello World!"
+>       },
+>       "SoftwareNameplate": {
+>         "welcome": "Welcome to Mnestix by",
+>         "slogan": "Asset Administration Shell made easy!",
+>         "versionInfo": "This is Mnestix version {version}. It was released on {releaseDate}."
+>       }
+>     }
+>   }
+> }
+> ```
+> Now the submodel visualization will show the translated values from the internationalization file.
+> 
+> <img src="https://github.com/user-attachments/assets/e3d814ff-ceab-47a5-94c9-16afb518cb2f" width="75%">
 
-Exactly like for the submodel visualizations, you have to add an entry with your semantic id as the key and the React component name as the value. Again, don’t forget to import your React component at the top of your file! 
-Optionally, you can add the semantic id to the `SubmodelElementSemanticId`-enum here as well. This especially makes sense for standardized submodel elements and if you have to reuse the semantic id.  
 
-# 3. (Optional) Create a pull request
+## 5. (Optional) Create a pull request
+
 Especially when you are creating a visualization for a standardized submodel, we encourage you to contribute it to the Open Source Mnestix repository, so that others can profit from it as well! This can be done by creating a pull request on the GitHub page, like seen in the following picture: 
 
 ![mnestix-pull-request](https://github.com/user-attachments/assets/2966ad7a-702f-4e00-bde8-a3554a0faed3)
