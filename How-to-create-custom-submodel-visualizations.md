@@ -53,13 +53,16 @@ export const submodelsCustomVisualizationMap = {
     [SubmodelSemanticId.HierarchicalStructuresV10]: HierarchicalStructuresDetail,
     [SubmodelSemanticId.HierarchicalStructuresV11]: HierarchicalStructuresDetail,
     [SubmodelSemanticId.BillOfApplications]: BillOfApplicationsDetail,
-    <Your semantic id as a string>: <React component name>, 
+    [<Your semantic id as a string>]: <React component name>, 
 };
 ```
 
 Just add an entry containing the semantic id as a key and your React component name as the value as shown in the code segment above. 
 Important: Don’t forget to import your React component at the top of the file!
-You might also want to add your semantic id to the `SubmodelSemanticId`-enum used in the examples above. This especially makes sense for standardized submodels. 
+You might also want to add your semantic id to the `SubmodelSemanticId`-enum used in the examples above. This especially makes sense for standardized submodels.
+
+For a complete example of a submodel visualization have a look at our [SoftwareNameplate](https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations).
+You can also use this repository as a template for your own visualization.
 
 ## Creating a visualization for a submodel element
 
@@ -88,7 +91,7 @@ export const submodelElementCustomVisualizationMap = {
     [SubmodelElementSemanticId.MarkingsIrdi]: MarkingsComponent,
     [SubmodelElementSemanticId.Document]: DocumentComponent,
     [SubmodelElementSemanticId.DocumentIrdi]: DocumentComponent,
-    <Your semantic id as a string>: <React component name>, 
+    [<Your semantic id as a string>]: <React component name>, 
 };
 ```
 
