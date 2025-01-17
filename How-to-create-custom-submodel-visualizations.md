@@ -10,6 +10,8 @@ The following three steps will explain how you can provide these visualizations.
 
 
 # 1. Fork the Mnestix GitHub repository
+> [!NOTE]  
+> If you are not planning on contributing to Mnestix you can also skip the fork and directly clone the Mnestix repository. You will not be able to create branches and pull requests this way.
 
 As for any other contribution to Mnestix, you will have to start by forking the GitHub repository. You can find the option to fork a repository on the main page of the repository. 
 
@@ -18,6 +20,9 @@ As for any other contribution to Mnestix, you will have to start by forking the 
 This will create a new repository with a copy of the Mnestix source code. After creating the fork, you can clone the repository locally and start developing.
 
 # 2. Create your React component
+> [!TIP]
+> For a complete example of a submodel visualization have a look at our [SoftwareNameplate](https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations).
+> You can also use this repository as a template for your own visualization.
 
 You can find all currently existing submodel visualizations at the following path: `src/app/[locale]/viewer/_components/submodel`.
 The path for the submodel elements visualizations is this: `src/app/[locale]/viewer/_components/submodel-elements`.
@@ -60,9 +65,6 @@ export const submodelsCustomVisualizationMap = {
 Just add an entry containing the semantic id as a key and your React component name as the value as shown in the code segment above. 
 Important: Don’t forget to import your React component at the top of the file!
 You might also want to add your semantic id to the `SubmodelSemanticId`-enum used in the examples above. This especially makes sense for standardized submodels.
-
-For a complete example of a submodel visualization have a look at our [SoftwareNameplate](https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations).
-You can also use this repository as a template for your own visualization.
 
 ## Creating a visualization for a submodel element
 
