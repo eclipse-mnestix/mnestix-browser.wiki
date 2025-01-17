@@ -113,7 +113,7 @@ It will automatically return the correct language value for a MultiLanguagePrope
 > }
 > ```
 
-## 4. Internationalization
+# 4. Internationalization
 
 You can put your translations in` src/user-plugins/locale` under your own submodel object.
 Be aware that this file is shared by all user-plugins so merge the files individually.
@@ -143,7 +143,7 @@ For a full documentation of what is possible with next-intl visit their [website
 > <img src="https://github.com/user-attachments/assets/e3d814ff-ceab-47a5-94c9-16afb518cb2f" width="75%">
 
 
-## 5. (Optional) Create a pull request
+# 5. (Optional) Create a pull request
 
 Especially when you are creating a visualization for a standardized submodel, we encourage you to contribute it to the Open Source Mnestix repository, so that others can profit from it as well! This can be done by creating a pull request on the GitHub page, like seen in the following picture: 
 
