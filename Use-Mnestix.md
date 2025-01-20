@@ -1,7 +1,7 @@
 ### Personalization
 
 It is possible to change the look and feel by setting a theme color and a personal logo when deploying the Mnestix
-Browser, see [here](https://github.com/eclipse-mnestix/mnestix-browser/tree/main/screenshots).
+Browser, see [here](https://github.com/eclipse-mnestix/mnestix-browser/wiki/Mnestix-Configuration-Settings#how-to-set-a-custom-logo).
 
 ### BaSyx API
 
