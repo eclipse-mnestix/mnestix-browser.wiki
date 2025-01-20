@@ -1,7 +1,7 @@
 # Overview
 
 - [Home](Home)
-  - [Home](Quickstart)
+  - [Quickstart](https://github.com/eclipse-mnestix/mnestix-browser/wiki#quickstart)
 
 ## Projektbereiche
 
