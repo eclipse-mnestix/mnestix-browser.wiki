@@ -41,6 +41,14 @@ This will build the Mnestix Browser and start all mentioned services with a defa
 have a look at [configuration](mnestix-configuration-settings).
 The Mnestix Browser is now running on http://localhost:3000.
 
+### Install Mnestix Browser from local build
+
+Install all packages for the frontend.
+
+```sh
+yarn install
+```
+
 ### Run Mnestix through IDE
 
 If you want to start the browser through your IDE separately start BaSyx and the backend with
