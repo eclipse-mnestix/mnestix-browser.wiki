@@ -1,7 +1,6 @@
 - **compose.yml** - runs Mnestix Browser in production environment. Production image will be build if not found in local
   Docker Image Cache.<br>
   **Mnestix Browser on port 3000 - http://localhost:3000**
-  <br><br>
 
 - **docker-compose/compose.frontend.yml** - runs Mnestix Browser with a Basyx environment (AAS-Environment with MongoDB, Discovery Service, AAS/Submodel Registry) but without the Mnestix-API.<br>
   **Mnestix Browser on port 3000 - http://localhost:3000**
@@ -10,7 +9,7 @@
   image will be built if it is not found in the local Docker Image Cache.<br>
   **Mnestix Browser on port 3000 - http://localhost:3000** <br>
   **Mnestix Api on port 5064 - http://localhost:5064** <br>
-  **AAS Repo on port 8081 - http://localhost:8081/swagger-ui/index.html** <br><br>
+  **AAS Repo on port 8081 - http://localhost:8081/swagger-ui/index.html**
 
 - **docker-compose/compose.test.yml** - override file used to configure and run end-to-end (E2E) tests using Cypress.
   When this file is executed, it will start the necessary services for the application and execute the Cypress tests.
