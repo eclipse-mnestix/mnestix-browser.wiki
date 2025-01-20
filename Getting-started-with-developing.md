@@ -38,7 +38,7 @@ yarn docker:dev
 ```
 
 This will build the Mnestix Browser and start all mentioned services with a default configuration, to adapt this setup
-have a look at [configuration](#mnestix-configuration-settings).
+have a look at [configuration](mnestix-configuration-settings).
 The Mnestix Browser is now running on http://localhost:3000.
 
 ### Run Mnestix through IDE
