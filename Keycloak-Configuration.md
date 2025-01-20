@@ -35,7 +35,7 @@ A test user is preconfigured with the following credentials allowing login to Mn
 - **Username:** test
 - **Password:** test
 
-### Configuration variables for keycloak setup
+### Configuration Variables for Keycloak Setup
 
 `KEYCLOAK_LOCAL_URL`:
 
