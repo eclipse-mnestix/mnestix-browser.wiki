@@ -79,11 +79,3 @@ Install all packages for the frontend.
 ```sh
 yarn install
 ```
-
-### Upload your first AAS
-
-We provide a simple AAS in the folder **test-data** which you can use as a first test AAS.
-You can upload the `.aasx` file to your BaSyx repository by using the upload endpoint of BaSyx (check
-`http://localhost:8081/swagger-ui/index.html` and search for the `/upload` endpoint to get more information).  
-Afterward, you can visit your running Mnestix Browser and search for the AAS ID `https://vws.xitaso.com/aas/mnestix` to
-visualize the test AAS.
