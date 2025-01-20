@@ -13,7 +13,7 @@
 
 - **docker-compose/compose.test.yml** - override file used to configure and run end-to-end (E2E) tests using Cypress.
   When this file is executed, it will start the necessary services for the application and execute the Cypress tests.
-  If any test fails, the results and logs will be saved in a designated directory for further analysis.<br><br>
+  If any test fails, the results and logs will be saved in a designated directory for further analysis.
 
 - **docker-compose/compose.azure_ad.yml** - override file to activate authentication using Azure Entra ID.
   You will need to provide your own Authentication Endpoint.
