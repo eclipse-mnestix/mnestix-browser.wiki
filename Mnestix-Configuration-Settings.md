@@ -114,7 +114,7 @@ the [BaSyx Implementation of the Discovery Service](https://github.com/eclipse-b
 The **AAS Registry** is designed to retrieve AAS Descriptors that contain the endpoint for the **Asset Administration
 Shell (AAS) Interface**.
 
-[<img src=".images/overview_api.png" width="300"/>](https://industrialdigitaltwin.org/wp-content/uploads/2023/07/2023-07-27_IDTA_Tutorial_V3.0-Specification-AAS-Part-2_API.pdf)\
+[<img src="https://github.com/eclipse-mnestix/mnestix-browser/blob/main/.images/overview_api.png" width="300"/>](https://industrialdigitaltwin.org/wp-content/uploads/2023/07/2023-07-27_IDTA_Tutorial_V3.0-Specification-AAS-Part-2_API.pdf)\
 (
 Source: [IDTA](https://industrialdigitaltwin.org/wp-content/uploads/2023/07/2023-07-27_IDTA_Tutorial_V3.0-Specification-AAS-Part-2_API.pdf))
 
