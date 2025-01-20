@@ -8,7 +8,7 @@ The following steps will explain how you can provide these visualizations.
 
 ![image](https://github.com/user-attachments/assets/87635f84-e5ee-4f69-9113-8300f495fa28)
 
-> [!TIP]
+> [!IMPORTANT]
 > For a starting point we provide an example submodel visualization at [SoftwareNameplate](https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations).
 > We encourage you to use this repository as a template for your own visualization.
 > Throughout this guide are tips based on this submodel visualization.
@@ -30,7 +30,7 @@ This will create a new repository with a copy of the Mnestix source code. After 
 You can find all currently existing submodel visualizations at the following path: `src/app/[locale]/viewer/_components/submodel`.
 Before creating your React component, we suggest to create a directory for your submodel (element) visualization inside `src/user-plugins` to put all your components in.
 
-> [!TIP]
+> [!IMPORTANT]
 > To clone the software nameplate you can go into the `src/user-plugins/submodels/` directory and run `git clone https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations.git`.
 > You can find the example AAS for the SoftwareNameplate with the ID `https://vws.xitaso.com/aas/mnestix`.
 
@@ -51,7 +51,7 @@ export default function CustomSubmodel({submodel}: SubmodelVisualizationProps){
 }
 ```
 
-> [!TIP]
+> [!IMPORTANT]
 > For now the custom visualization will not be shown for the SoftwareNameplate submodel.
 > We see the generic overview of submodel data.
 > 
@@ -82,7 +82,7 @@ You might also want to add your semantic id to the `SubmodelSemanticId`-enum use
 This especially makes sense for standardized submodels.
 
 
-> [!TIP]
+> [!IMPORTANT]
 > For the SoftwareNameplate the added mapping line will be `['https://admin-shell.io/idta/SoftwareNameplate/1/0']: SoftwareNameplateDetail,`.
 > We see the visualization now, but are still lacking the internationalization.
 >
@@ -99,7 +99,7 @@ const value = findValueByIdShort(submodel.submodelElements, 'MyIDshort', 'en');
 ```
 It will automatically return the correct language value for a MultiLanguageProperty.
 
-> [!TIP]
+> [!IMPORTANT]
 > We use the data finder to collect all the information.
 > We first load the current website language with `useLocale`.
 > ```ts
@@ -120,7 +120,7 @@ You can put your translations in` src/user-plugins/locale` under your own submod
 Be aware that this file is shared by all user-plugins so merge the files individually.
 For a full documentation of what is possible with next-intl visit their [website](https://next-intl.dev/docs/usage/messages).
 
-> [!TIP]
+> [!IMPORTANT]
 > We have provided the locale files in the repository, but you still need to merge them with the user-plugin locale files.
 > The merged file for `locale/en.json` whould look something like this:
 > ```json
