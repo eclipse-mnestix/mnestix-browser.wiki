@@ -1,7 +1,7 @@
 <p align="right">
   <picture>
-    <source srcset="https://github.com/eclipse-mnestix/mnestix-browser/tree/main/src/assets/XitasoLogo.svg"  media="(prefers-color-scheme: dark)">
-    <img src="https://github.com/eclipse-mnestix/mnestix-browser/tree/main/src/assets/XitasoLogoBlack.svg" width=20%>
+    <source srcset="https://github.com/eclipse-mnestix/mnestix-browser/main/src/assets/XitasoLogo.svg"  media="(prefers-color-scheme: dark)">
+    <img src="https://github.com/eclipse-mnestix/mnestix-browser/main/src/assets/XitasoLogoBlack.svg" width=20%>
   </picture>
 </p>
 <p align="center">
