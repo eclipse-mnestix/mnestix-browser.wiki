@@ -5,7 +5,7 @@
   </picture>
 </p>
 <p align="center">
- <img src="public/android-chrome-192x192.png" alt="Mnestix Logo">
+ <img src="https://github.com/eclipse-mnestix/mnestix-browser/blob/main/public/android-chrome-192x192.png" alt="Mnestix Logo">
 </p>
 <h1 style="text-align: center">Mnestix</h1>
 
