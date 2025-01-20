@@ -38,4 +38,4 @@ In the root directory run the following command and open http://localhost:3000 i
 docker compose up
 ```
 
-If you want to further configure your mnestix instance, read about [configuration](#mnestix-configuration-settings).
+If you want to further configure your mnestix instance, read about [configuration](mnestix-configuration-settings).
