@@ -1,6 +1,6 @@
 <p align="right">
   <picture>
-    <source srcset="src/assets/XitasoLogo.svg"  media="(prefers-color-scheme: dark)">
+    <source srcset="https://github.com/eclipse-mnestix/mnestix-browser/src/assets/XitasoLogo.svg"  media="(prefers-color-scheme: dark)">
     <img src="src/assets/XitasoLogoBlack.svg" width=20%>
   </picture>
 </p>
