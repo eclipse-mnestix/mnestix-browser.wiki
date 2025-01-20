@@ -44,8 +44,8 @@ volumes:
   - /path/to/my/logo.svg:/app/public/logo
 ```
 
-When using the provided [`compose.yaml` File](compose.yml) you can just replace the [image in the
-`data` folder](docker-compose/data/logo.svg) with your preferred logo.
+When using the provided [`compose.yaml` File](https://github.com/eclipse-mnestix/mnestix-browser/blob/main/compose.yml) you can just replace the [image in the
+`data` folder](https://github.com/eclipse-mnestix/mnestix-browser/tree/main/docker-compose/data/logo.svg) with your preferred logo.
 
 Remember to set the mime type correctly in order for the browser to parse your image correctly.
 Only image mime types are allowed.
