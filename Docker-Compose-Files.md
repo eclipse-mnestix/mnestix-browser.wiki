@@ -17,7 +17,7 @@
 
 - **docker-compose/compose.azure_ad.yml** - override file to activate authentication using Azure Entra ID.
   You will need to provide your own Authentication Endpoint.
-  Configuration can be found [here](#using-azure-entra-id).<br><br>
+  Configuration can be found [here](#using-azure-entra-id).
 
 - **docker-compose/compose.keycloak.yml** - override file to activate authentication using keycloak.
   Configuration can be found [here](#keycloak-configuration).<br>
