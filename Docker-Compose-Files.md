@@ -71,11 +71,3 @@ docker pull mnestix/mnestix-browser:tag
 ```sh
 docker pull mnestix/mnestix-api:latest
 ```
-
-### Install Mnestix Browser from local build
-
-Install all packages for the frontend.
-
-```sh
-yarn install
-```
