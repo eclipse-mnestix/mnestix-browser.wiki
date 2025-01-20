@@ -25,7 +25,7 @@ the
 implementation of standardized digital twins. It opens the way for use cases such as the Digital Product Passport (DPP).
 
 You can find a demo [here](https://mnestix-prod.azurewebsites.net/).
-Some screenshots can be found in the [screenshots folder](https://github.com/eclipse-mnestix/mnestix-browser/main/screenshots).
+Some screenshots can be found in the [screenshots folder](https://github.com/eclipse-mnestix/mnestix-browser/tree/main/screenshots).
 
 ### **If you need support feel free to contact us through our website [here](https://xitaso.com/kompetenzen/mnestix/#support).**
 
