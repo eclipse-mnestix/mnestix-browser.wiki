@@ -1,7 +1,7 @@
 ### Personalization
 
 It is possible to change the look and feel by setting a theme color and a personal logo when deploying the Mnestix
-Browser, see [here](#how-to-set-a-custom-logo).
+Browser, see [here](how-to-set-a-custom-logo).
 
 ### BaSyx API
 
