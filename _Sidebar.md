@@ -1,7 +1,7 @@
 # Overview
 
--[Home](Home)
-  -[Home](Quickstart)
+- [Home](Home)
+  - [Home](Quickstart)
 
 ## Projektbereiche
 
