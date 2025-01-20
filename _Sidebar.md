@@ -5,15 +5,15 @@
 
 ## Getting Started
 
-- [Getting Started with Developing](Getting-started-with-developing)
 - [Use Mnestix](Use-Mnestix)
+- [Getting Started with Developing](Getting-started-with-developing)
 
 ## Configuration
 
-- [Keycloak Configuration](Keycloak-Configuration)
 - [Mnestix Configuration Settings](Mnestix-Configuration-Settings)
-- [Docker Compose Files](Docker-Compose-Files)
 - [Secret Environment Variables](Secret-environment-variables)
+- [Docker Compose Files](Docker-Compose-Files)
+- [Keycloak Configuration](Keycloak-Configuration)
 - [Maintaining](Maintaining)
 
 ## Contribution
