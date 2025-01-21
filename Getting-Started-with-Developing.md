@@ -1,5 +1,5 @@
 > [!TIP]
-> You may add `-d` to most yarn scripts to start up the docker images in detached mode.
+> You may add `-d` to most `yarn docker:` scripts to start up the docker images in detached mode.
 > You will not see the output of every container, but just the startup status.
 > This might be of value if you use another service to monitor docker.
 
