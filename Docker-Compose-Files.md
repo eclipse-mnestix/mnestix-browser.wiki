@@ -20,7 +20,7 @@
   Configuration can be found [here](#using-azure-entra-id).
 
 - **docker-compose/compose.keycloak.yml** - override file to activate authentication using keycloak.
-  Configuration can be found [here](#keycloak-configuration).<br>
+  Configuration can be found [here](keycloak-configuration).<br>
   **keycloak admin page - http://localhost:8080**
 
 The files in the `docker-compose` directory
