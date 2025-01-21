@@ -19,24 +19,58 @@ The following steps will explain how you can provide these visualizations.
 > [!NOTE]  
 > If you are not planning on contributing to Mnestix you can also skip the fork and directly clone the Mnestix repository. You will not be able to create branches and pull requests this way.
 
-As for any other contribution to Mnestix, you will have to start by forking the GitHub repository. You can find the option to fork a repository on the main page of the repository. 
+## Fork Mnestix
+
+As for any other contribution to Mnestix, you will have to start by forking the GitHub repository.
+You may fork either the [main branch](https://github.com/eclipse-mnestix/mnestix-browser) for stable release code or the [dev branch](https://github.com/eclipse-mnestix/mnestix-browser/tree/dev) for features which may still be under active development.
+On the repository page you will then have the option to fork the code to your own account. 
 
 ![mnestix-fork](https://github.com/user-attachments/assets/d33fac6d-c8b0-4139-a00e-b0646367b0ce)
 
-This will create a new repository with a copy of the Mnestix source code. After creating the fork, you can clone the repository locally and start developing.
+## Clone Mnestix
+
+Clone the Mnestix code from the GitHub repository.
+You may clone either the [main branch](https://github.com/eclipse-mnestix/mnestix-browser) for stable release code or the [dev branch](https://github.com/eclipse-mnestix/mnestix-browser/tree/dev) for features which may still be under active development.
+If you have forked the Mnestix repository in the previous task, clone from your private repository.
+
+## Checking out Mnestix
+
+It is time to check if everything is set up correctly.
+In this guide we assume you have installed docker and node correctly.
+For a full guide on how to develop locally please consider our [Development guide](https://github.com/eclipse-mnestix/mnestix-browser/wiki/Getting-started-with-developing).
+All commands shown should be executed in the root directory of Mnestix.
+
+First you need to install all required packages.
+This can be done with `yarn install` and may take some time depending on your network connection.
+If you have problems executing yarn, you might need to enable it using `corepack enable` first.
+
+Now you can start up all background services as docker containers.
+We provide a few node scripts to ease the startup process.
+During development `yarn docker:backend` will suffice in most cases.
+For a full overview please check out the [compose guide](https://github.com/eclipse-mnestix/mnestix-browser/wiki/Docker-Compose-Files).
+
+To start the Mnestix browser you may use `yarn dev`.
+To make sure debugging and hot-reloading works as expected you might instead use `yarn debug`.
+You can now open `localhost:3000` in your internet browser and should see the Mnestix dashboard.
+It might take a few extra seconds at the first time as node is building your project on the go.
+
+> [!Tip]
+> You can try to find the Mnestix AAS in the list or search for it on the dashboard directly by entering its ID `https://vws.xitaso.com/aas/mnestix`.
 
 # 2. Create your React component
 
-You can find all currently existing submodel visualizations at the following path: `src/app/[locale]/viewer/_components/submodel`.
-Before creating your React component, we suggest to create a directory for your submodel (element) visualization inside `src/user-plugins` to put all your components in.
+We suggest to create a directory for your submodel visualization inside `src/user-plugins/submodels`.
 
 > [!TIP]
 > To clone the software nameplate you may go into the `src/user-plugins/submodels/` directory and run `git clone https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations.git`.
-> You can find the example AAS for the SoftwareNameplate with the ID `https://vws.xitaso.com/aas/mnestix`.
+> You can browse the example AAS for the SoftwareNameplate with the ID `https://vws.xitaso.com/aas/mnestix` inside the Mnestix browser.
+
+You can find all currently existing submodel visualizations at the following path: `src/app/[locale]/viewer/_components/submodel`.
+You might want to have a look at them for further examples.
 
 ## Creating a visualization for a submodel 
 
-After you created the sub-directory for your own visualizations, you can create your `.tsx`-file and start developing the component.
+After you created the sub-directory for your own visualization, you can create your `.tsx`-file and start developing the component.
 Custom submodel visualizations use the input type `SubmodelVisualizationProps`, which contains the submodel data as `AAS-core-3` type.
 
 You can use this stump to develop a custom submodel visualization:
@@ -52,7 +86,7 @@ export default function CustomSubmodel({submodel}: SubmodelVisualizationProps){
 ```
 
 > [!TIP]
-> For now the custom visualization will not be shown for the SoftwareNameplate submodel.
+> For now the custom visualization exists but will not be shown for the SoftwareNameplate submodel.
 > We see the generic overview of submodel data.
 > 
 > <img src="https://github.com/user-attachments/assets/9cd75d47-c9ce-4c97-a61e-6dd0efdcbbe9" width="75%" />
@@ -78,8 +112,11 @@ export const submodelsCustomVisualizationMap = {
 
 Just add an entry containing the semantic id as a key and your React component as the value. 
 Important: Don’t forget to import your React component at the top of the file!
-You might also want to add your semantic id to the `SubmodelSemanticId`-enum used in the examples above.
-This especially makes sense for standardized submodels.
+
+> [!NOTE]
+> You might also want to add your semantic id to the `SubmodelSemanticId`-enum used in the examples above.
+> This is not required, you can use a simple string as the key.
+> But it may make particular sence for standardized submodels.
 
 
 > [!TIP]
@@ -92,27 +129,16 @@ This especially makes sense for standardized submodels.
 
 You probably want to display some information from the submodel.
 We provide you with a convenience method to search for a specific value in the submodel.
-Import and use it as follows:
+Import it at the top of your file
 ```ts
 import { findValueByIdShort } from 'lib/util/SubmodelResolverUtil';
+```
+and use it in your component
+```ts
 const value = findValueByIdShort(submodel.submodelElements, 'MyIDshort', 'en');
 ```
-It will automatically return the correct language value for a MultiLanguageProperty.
 
-> [!TIP]
-> We use the data finder to collect all the information.
-> We first load the current website language with `useLocale`.
-> ```ts
-> import { useLocale } from 'next-intl';
-> import { findValueByIdShort } from 'lib/util/SubmodelResolverUtil';
->
-> export function SoftwareNameplateVisualizations({ submodel }: SubmodelVisualizationProps) {
->    const locale = useLocale();
->    const link = findValueByIdShort(submodel.submodelElements, 'URIOfTheProduct', locale) ?? '';
->    const manufacturer = findValueByIdShort(submodel.submodelElements, 'ManufacturerName', locale) ?? '';
->    ...
-> }
-> ```
+It will automatically return the requested language value for a MultiLanguageProperty.
 
 # 4. Internationalization
 
