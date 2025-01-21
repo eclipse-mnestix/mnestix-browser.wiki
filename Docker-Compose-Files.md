@@ -17,7 +17,7 @@
 
 - **docker-compose/compose.azure_ad.yml** - override file to activate authentication using Azure Entra ID.
   You will need to provide your own Authentication Endpoint.
-  Configuration can be found [here](#using-azure-entra-id).
+  Configuration can be found [here](https://github.com/eclipse-mnestix/mnestix-browser/wiki/Mnestix-Configuration-Settings#using-azure-entra-id).
 
 - **docker-compose/compose.keycloak.yml** - override file to activate authentication using keycloak.
   Configuration can be found [here](keycloak-configuration).<br>
