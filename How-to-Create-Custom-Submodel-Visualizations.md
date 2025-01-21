@@ -142,8 +142,35 @@ It will automatically return the requested language value for a MultiLanguagePro
 
 # 4. Internationalization
 
-You can put your translations in` src/user-plugins/locale` under your own submodel object.
-Be aware that this file is shared by all user-plugins so merge the files individually.
+We support internationalization for both submodel data in MultiLanguageProperty fields as well as predefined messages.
+Make sure to import the correct hooks on top of the file.
+```ts
+import { useLocale, useTranslations } from 'next-intl';
+```
+
+## Using current locale in MultiLanguageProperty
+
+You can use the `findValueByIdShort` method with your preferred locale as a parameter.
+This may be changed to always use the currently selected language by calling the `useLocale` hook.
+
+```ts
+const locale = useLocale();
+const value = findValueByIdShort(submodel.submodelElements, 'MyIDshort', locale);
+```
+
+## Using current locale for internationalized messages
+
+We support message internationalization by the `useTranslations` hook.
+To keep things organized we provide a directory for all user-plugin translations at `src/user-plugins/locale`.
+Add your translations in each locale file you want to support.
+Be aware that these files is shared by all user-plugins so merge the files individually and not just overwrite the content.
+
+You may now access the localized messages in your component by getting the translations for your submodel and then selecting the actual message.
+```tsx
+const t = useTranslations('user-plugins.submodels.YourCustomSubmodel');
+return <> {t('YourMessage')} </>;
+```
+
 For a full documentation of what is possible with next-intl visit their [website](https://next-intl.dev/docs/usage/messages).
 
 > [!TIP]
