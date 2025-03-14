@@ -12,7 +12,7 @@ For beginners we recommend to use Mnestix API without additional Authentication 
 
 ### 1. Setup
 
-Setup a full Mnestix Infrastructure deployment by running `docker compose -f `[`compose.yml`](https://github.com/eclipse-mnestix/mnestix-browser/blob/main/compose.yml)` up`. 
+Setup a full Mnestix Infrastructure deployment by running `docker compose -f [compose.yml](https://github.com/eclipse-mnestix/mnestix-browser/blob/main/compose.yml) up`. 
 This will start everything.
 
 ### 2. Creating a Data JSON using ETL tools
