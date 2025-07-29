@@ -23,38 +23,38 @@ This setup ensures that localhost can be resolved within the Docker network. Add
 realm (`docker-compose/data/keycloak/realm/Mnestix-realm.json`) will be imported,
 eliminating the need for any initial Keycloak configuration.
 
-The Keycloak Admin Console will be accessible at [http://localhost:8080/admin](http://localhost:8080/admin).
+The Keycloak Admin Console will be accessible at <http://localhost:8080/admin>.
 
 For initial access of the Keycloak Admin Console, use the following temporary credentials:
 
-- **Username:** admin
-- **Password:** admin
+*   **Username:** admin
+*   **Password:** admin
 
 A test user is preconfigured with the following credentials allowing login to Mnestix Browser:
 
-- **Username:** test
-- **Password:** test  
-  The role 'mnestix-admin' is not assigned to this test user by default. More information regarding Role Based Access
-  Control
-  can be found [here](Role-Based-Access-Control)
+*   **Username:** test
+*   **Password:** test\
+    The role 'mnestix-admin' is not assigned to this test user by default. More information regarding Role Based Access
+    Control
+    can be found [here](Role-Based-Access-Control)
 
 To access Mnestix as a test admin user, an additional account has been configured with the 'mnestix-admin' role. The
 login credentials for this account are as follows:
 
-- **Username:** test-admin
-- **Password:** admin
+*   **Username:** test-admin
+*   **Password:** admin
 
 **Note:** This is not an admin account for accessing the Keycloak Admin Console.
 
 Additionally, two more test users have been configured to demonstrate role-based access control (RBAC):
 
-- **'mnestix-visitor'**: This user has access to only a specific Asset Administration Shell (AAS) with the ID **"https://vws.xitaso.com/aas/mnestix"**.
-  - **Username:** mnestix-visitor
-  - **Password:** mnestix
+*   **'mnestix-visitor'**: This user has access to only a specific Asset Administration Shell (AAS) with the ID **"https://vws.xitaso.com/aas/mnestix"**.
+    *   **Username:** mnestix-visitor
+    *   **Password:** mnestix
 
-- **'test-aas'**: This user can view AAS data but does not have permission to access submodel data.
-  - **Username:** test-aas
-  - **Password:** aas
+*   **'test-aas'**: This user can view AAS data but does not have permission to access submodel data.
+    *   **Username:** test-aas
+    *   **Password:** aas
 
 **Note:** These accounts are created solely for testing purposes and to showcase the RBAC implementation.
 
@@ -62,10 +62,10 @@ Additionally, two more test users have been configured to demonstrate role-based
 
 `KEYCLOAK_LOCAL_URL`:
 
-- **Local Development:** This variable should be left empty when running Mnestix in a local browser environment.
-- **Docker Environment:** When running in a Docker environment, set this variable to `localhost:8080` to enable user
-  credential input. In Docker, the token, user info, and other endpoints will function correctly within the Docker
-  network.
+*   **Local Development:** This variable should be left empty when running Mnestix in a local browser environment.
+*   **Docker Environment:** When running in a Docker environment, set this variable to `localhost:8080` to enable user
+    credential input. In Docker, the token, user info, and other endpoints will function correctly within the Docker
+    network.
 
 `NEXTAUTH_URL`: Required variable to configure redirect URL for NextAuth.
 

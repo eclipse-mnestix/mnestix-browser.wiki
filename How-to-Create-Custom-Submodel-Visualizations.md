@@ -8,14 +8,14 @@ The following steps will explain how you can provide these visualizations.
 
 ![image](https://github.com/user-attachments/assets/87635f84-e5ee-4f69-9113-8300f495fa28)
 
-> [!TIP]
+> \[!TIP]
 > For a starting point we provide an example submodel visualization at [SoftwareNameplate](https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations).
 > We encourage you to use this repository as a template for your own visualization.
 > Throughout this guide are tips based on this submodel visualization.
 
 # 1. Fork and Clone the Mnestix GitHub repository
 
-> [!NOTE]  
+> \[!NOTE]\
 > If you are not planning on contributing to Mnestix you can also skip the fork and directly clone the Mnestix repository. You will not be able to create branches and pull requests this way.
 
 ## Fork Mnestix
@@ -53,14 +53,14 @@ To make sure debugging and hot-reloading works as expected you might instead use
 You can now open `localhost:3000` in your internet browser and should see the Mnestix dashboard.
 It might take a few extra seconds at the first time as node is building your project on the go.
 
-> [!Tip]
+> \[!Tip]
 > You can try to find the Mnestix AAS in the list or search for it on the dashboard directly by entering its ID `https://vws.xitaso.com/aas/mnestix`.
 
 # 2. Create your React component
 
 We suggest to create a directory for your submodel visualization inside `src/user-plugins/submodels`.
 
-> [!TIP]
+> \[!TIP]
 > To clone the software nameplate you may go into the `src/user-plugins/submodels/` directory and run `git clone https://github.com/eclipse-mnestix/mnestix-browser-example-submodel-visualizations.git`.
 > You can browse the example AAS for the SoftwareNameplate with the ID `https://vws.xitaso.com/aas/mnestix` inside the Mnestix browser.
 
@@ -70,7 +70,7 @@ You might want to have a look at them for further examples.
 ## Creating a visualization for a submodel
 
 After you created the sub-directory for your own visualization, you can create your `.tsx`-file and start developing the component.
-Custom submodel visualizations use the input type `SubmodelVisualizationProps`, which contains the submodel data as `AAS-core-3` type.
+Custom submodel visualizations use the input type `SubmodelVisualizationProps`, which contains the submodel data.
 
 You can use this stump to develop a custom submodel visualization:
 
@@ -82,7 +82,7 @@ export default function CustomSubmodel({ submodel }: SubmodelVisualizationProps)
 }
 ```
 
-> [!TIP]
+> \[!TIP]
 > For now the custom visualization exists but will not be shown for the SoftwareNameplate submodel.
 > We see the generic overview of submodel data.
 >
@@ -110,12 +110,12 @@ export const submodelsCustomVisualizationMap = {
 Just add an entry containing the semantic id as a key and your React component as the value.
 Important: Don’t forget to import your React component at the top of the file!
 
-> [!NOTE]
+> \[!NOTE]
 > You might also want to add your semantic id to the `SubmodelSemanticIdEnum` used in the examples above.
 > This is not required, you can use a simple string as the key.
 > But it may make particular sense for standardized submodels.
 
-> [!TIP]
+> \[!TIP]
 > For the SoftwareNameplate the added mapping line will be `['https://admin-shell.io/idta/SoftwareNameplate/1/0']: SoftwareNameplateDetail,`.
 > We see the visualization now, but are still lacking the internationalization.
 >
@@ -174,7 +174,7 @@ return <> {t('YourMessage')} </>;
 
 For a full documentation of what is possible with next-intl visit their [website](https://next-intl.dev/docs/usage/messages).
 
-> [!TIP]
+> \[!TIP]
 > We have provided the locale files in the repository, but you still need to merge them with the user-plugin locale files.
 > The merged file for `locale/en.json` whould look something like this:
 >
